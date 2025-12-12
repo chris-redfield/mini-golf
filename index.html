@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <title>Mini Golf</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Main Menu -->
+    <div class="menu-container" id="menuContainer">
+        <div class="menu-background">
+            <canvas id="menuCanvas"></canvas>
+        </div>
+        <div class="menu-overlay">
+            <div class="menu-content">
+                <h1 class="game-title">⛳ Mini Golf</h1>
+                <div class="menu-buttons">
+                    <button class="menu-btn" id="playBtn">
+                        <span class="btn-icon">🏌️</span>
+                        <span class="btn-text">Play Course</span>
+                        <span class="btn-subtitle">18 Holes of Fun</span>
+                    </button>
+                    <button class="menu-btn" id="practiceBtn">
+                        <span class="btn-icon">🎯</span>
+                        <span class="btn-text">Practice</span>
+                        <span class="btn-subtitle">Select any hole</span>
+                    </button>
+                    <button class="menu-btn" id="randomBtn">
+                        <span class="btn-icon">🎲</span>
+                        <span class="btn-text">Random Course</span>
+                        <span class="btn-subtitle">Procedurally generated</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hole Select (Practice Mode) -->
+    <div class="hole-select-container" id="holeSelectContainer" style="display: none;">
+        <div class="hole-select-content">
+            <h2>Select a Hole</h2>
+            <div class="hole-grid" id="holeGrid"></div>
+            <button class="back-btn" id="holeSelectBack">← Back to Menu</button>
+        </div>
+    </div>
+
+    <!-- Game Container -->
+    <div class="game-container" id="gameContainer" style="display: none;">
+        <div class="info-bar">
+            <div class="hole-info">
+                <span id="holeNumber">Hole 1</span>
+                <span class="par-info">Par <span id="parNumber">3</span></span>
+            </div>
+            <div class="score-info">
+                <span>Strokes: <span id="strokeCount">0</span></span>
+                <span class="total-score">Total: <span id="totalScore">0</span></span>
+            </div>
+            <button class="back-btn" id="backToMenu">← Menu</button>
+        </div>
+
+        <div class="table-wrapper" id="tableWrapper">
+            <div class="course-container" id="courseContainer">
+                <canvas id="gameCanvas"></canvas>
+                <canvas id="overlayCanvas"></canvas>
+            </div>
+        </div>
+
+        <div class="game-controls">
+            <button class="control-btn" id="resetBall">🔄 Reset Ball</button>
+            <button class="control-btn" id="skipHole">⏭️ Skip Hole</button>
+        </div>
+
+        <div class="instructions">
+            <span class="desktop-instructions">Click and drag to aim • Release to putt • Scroll to zoom • R to reset ball</span>
+            <span class="mobile-instructions">Touch and drag to aim • Release to putt • Pinch to zoom</span>
+        </div>
+    </div>
+
+    <!-- Hole Complete Overlay -->
+    <div class="hole-complete-overlay" id="holeCompleteOverlay" style="display: none;">
+        <div class="hole-complete-content">
+            <h2 id="holeCompleteTitle">Hole Complete!</h2>
+            <div class="score-display">
+                <span class="score-label" id="scoreLabel">Par</span>
+                <span class="score-strokes" id="scoreStrokes">3 strokes</span>
+            </div>
+            <div class="score-breakdown">
+                <div class="breakdown-item">
+                    <span>Par</span>
+                    <span id="breakdownPar">3</span>
+                </div>
+                <div class="breakdown-item">
+                    <span>Your Score</span>
+                    <span id="breakdownScore">3</span>
+                </div>
+                <div class="breakdown-item result">
+                    <span>Result</span>
+                    <span id="breakdownResult">Even</span>
+                </div>
+            </div>
+            <button class="continue-btn" id="nextHoleBtn">Next Hole →</button>
+        </div>
+    </div>
+
+    <!-- Course Complete Overlay -->
+    <div class="course-complete-overlay" id="courseCompleteOverlay" style="display: none;">
+        <div class="course-complete-content">
+            <h1>🏆 Course Complete!</h1>
+            <div class="final-score">
+                <span class="final-score-label">Final Score</span>
+                <span class="final-score-value" id="finalScoreValue">0</span>
+                <span class="final-score-par" id="finalScorePar">Par 54</span>
+            </div>
+            <div class="final-breakdown" id="finalBreakdown"></div>
+            <div class="course-complete-buttons">
+                <button class="menu-btn" id="playAgainBtn">Play Again</button>
+                <button class="menu-btn secondary" id="courseCompleteMenuBtn">Main Menu</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="courses.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
